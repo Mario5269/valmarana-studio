@@ -1,0 +1,44 @@
+appId: com.gippittinoagentai.valmarana
+productName: Valmarana Studio
+directories:
+  output: dist
+  buildResources: build
+publish: null
+
+files:
+  - src/**
+  - renderer/**
+  - manifest.json
+  - package.json
+  - "!**/*.map"
+
+extraResources:
+  - from: ../backend
+    to: backend
+    filter:
+      - "**/*.py"
+      - "!tests/**"
+      - "!**/__pycache__/**"
+      - requirements.txt
+      - .env.example
+  - from: ../frontend/dist
+    to: frontend/dist
+  - from: ../external/patches/ace-step.patch
+    to: patches/ace-step.patch
+  - from: ../LICENSE
+    to: licenses/LICENSE-Remiqora-MIT.txt
+  - from: ../THIRD_PARTY.md
+    to: licenses/THIRD_PARTY.md
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: renderer/valmarana-logo.svg
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  artifactName: Valmarana-Studio-Setup-${version}.${ext}
+  shortcutName: Valmarana Studio
